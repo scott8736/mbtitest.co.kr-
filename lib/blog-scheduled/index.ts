@@ -76,6 +76,7 @@ import { posts as w2026W47a } from "./2026-W47a";
 import { posts as w2026W47b } from "./2026-W47b";
 import { posts as w2026W48a } from "./2026-W48a";
 import { posts as w2026W48b } from "./2026-W48b";
+import { posts as w2026W49a } from "./2026-W49a";
 
 export const scheduledPosts: BlogPost[] = [
   ...w2026W45a,
@@ -86,4 +87,5 @@ export const scheduledPosts: BlogPost[] = [
   ...w2026W47b,
   ...w2026W48a,
   ...w2026W48b,
+  ...w2026W49a,
 ];
