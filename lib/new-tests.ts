@@ -5,6 +5,7 @@ import { egenTetoMaleTest } from "./egen-teto-male";
 import { enneagramTest } from "./enneagram";
 import { careerTest } from "./career-test";
 import { marriageCharmTest } from "./marriage-charm";
+import { loveHabitsTest } from "./love-habits";
 import { testMeta } from "./test-meta";
 
 type ResultSeed = {
@@ -442,4 +443,5 @@ export const newGenericTests: Record<string, GenericTest> = {
   [enneagramTest.slug]: enneagramTest,
   [careerTest.slug]: careerTest,
   [marriageCharmTest.slug]: marriageCharmTest,
+  [loveHabitsTest.slug]: loveHabitsTest,
 };

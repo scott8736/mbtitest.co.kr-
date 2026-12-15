@@ -269,6 +269,11 @@ export const newTestMeta: TestMeta[] = [
     questionCount: 16, duration: "약 3분",
     description: "16문항으로 같이 살수록 상대가 다시 반하게 되는 나의 매력 네 가지 중 하나를 찾습니다.",
     keywords: ["결혼 후 매력 테스트", "결혼하면 반하는 사람", "부부 심리테스트", "커플 테스트", "결혼 성향 테스트"] },
+  { slug: "love-habits", title: "연애 습관 테스트", shortTitle: "연애 습관",
+    eyebrow: "LOVE HABITS", category: "연애", icon: "♡", color: "#d1708c",
+    questionCount: 16, duration: "약 3분",
+    description: "16문항으로 연애할 때 나도 모르게 상대를 지치게 하는 습관 네 가지 중 내 것을 찾습니다.",
+    keywords: ["연애 습관 테스트", "연애 습관", "상대 지치게 하는 습관", "연애 심리테스트", "커플 테스트"] },
 ];
 
 const bySlug = new Map(newTestMeta.map((meta) => [meta.slug, meta]));
