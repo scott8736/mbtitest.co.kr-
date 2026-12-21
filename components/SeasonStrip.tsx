@@ -21,7 +21,7 @@ const SEASON = {
   items: [
     { slug: "christmas-santa", emoji: "🎅", note: "크리스마스를 준비하는 방식으로 보는 나의 산타 유형" },
     { slug: "christmas-love", emoji: "💝", note: "그날 누구와 어떻게 보내고 싶은지로 보는 연애 성향" },
-    { slug: "christmas-cookie-personality", emoji: "🍪", note: "연말 취향으로 찾는 나와 닮은 쿠키 캐릭터" },
+    { slug: "christmas-gift", emoji: "🎁", note: "받고 싶은 선물로 보는 나의 마음 취향" },
   ],
 };
 
