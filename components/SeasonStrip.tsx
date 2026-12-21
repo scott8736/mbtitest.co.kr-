@@ -14,7 +14,20 @@ import { newTestMeta } from "../lib/test-meta";
  * 지난 시즌 테스트는 홈에서 내리기만 하고 지우지 않습니다. 주소가 살아 있어야
  * 색인과 백링크가 남고, 내년 같은 때에 slug 만 다시 올리면 됩니다.
  */
-const SEASON = {
+/**
+ * 테스트가 아닌 쪽(운세 등)을 띠에 올릴 때만 href·title·color 를 적습니다.
+ * 테스트는 slug 만 적으면 이름·색을 lib/test-meta.ts 에서 가져옵니다.
+ */
+type SeasonItem = {
+  slug: string;
+  emoji: string;
+  note: string;
+  href?: string;
+  title?: string;
+  color?: string;
+};
+
+const SEASON: { eyebrow: string; heading: string; lead: string; items: SeasonItem[] } = {
   eyebrow: "이번 시즌",
   heading: "크리스마스, 지금 딱 맞는 테스트",
   lead: "크리스마스를 앞둔 요즘 친구와 같이 해보기 좋은 세 가지를 모았습니다.",
@@ -30,8 +43,11 @@ export default function SeasonStrip() {
   // 테스트 이름을 바꿨을 때 홈만 옛 이름으로 남습니다.
   const cards = SEASON.items
     .map((item) => {
+      if (item.href && item.title) {
+        return { ...item, link: item.href, meta: { shortTitle: item.title, color: item.color ?? "#6f7fb5" } };
+      }
       const meta = newTestMeta.find((m) => m.slug === item.slug);
-      return meta ? { ...item, meta } : null;
+      return meta ? { ...item, link: `/tests/${item.slug}/`, meta } : null;
     })
     .filter((card) => card !== null);
 
@@ -50,14 +66,14 @@ export default function SeasonStrip() {
             <a
               key={card.slug}
               className="season-card"
-              href={`/tests/${card.slug}/`}
+              href={card.link}
               style={{ "--accent": card.meta.color } as React.CSSProperties}
             >
               <span className="season-emoji" aria-hidden="true">{card.emoji}</span>
               <strong>{card.meta.shortTitle}</strong>
               <p>{card.note}</p>
               <span className="season-go">
-                테스트하기 <span aria-hidden="true">→</span>
+                {card.href ? "보러 가기" : "테스트하기"} <span aria-hidden="true">→</span>
               </span>
             </a>
           ))}
