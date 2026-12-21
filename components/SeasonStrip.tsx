@@ -16,12 +16,12 @@ import { newTestMeta } from "../lib/test-meta";
  */
 const SEASON = {
   eyebrow: "이번 시즌",
-  heading: "깊어가는 가을, 지금 딱 맞는 테스트",
-  lead: "핼러윈과 수능을 앞둔 요즘 해보기 좋은 세 가지를 모았습니다.",
+  heading: "크리스마스, 지금 딱 맞는 테스트",
+  lead: "크리스마스를 앞둔 요즘 친구와 같이 해보기 좋은 세 가지를 모았습니다.",
   items: [
-    { slug: "autumn-bti", emoji: "🍂", note: "가을을 보내는 방식으로 알아보는 계절 성향" },
-    { slug: "halloween", emoji: "🎃", note: "핼러윈 밤에 어울리는 나의 캐릭터 찾기" },
-    { slug: "suneung-mental", emoji: "✏️", note: "시험을 앞두고 내 멘탈이 버티는 방식" },
+    { slug: "christmas-santa", emoji: "🎅", note: "크리스마스를 준비하는 방식으로 보는 나의 산타 유형" },
+    { slug: "christmas-love", emoji: "💝", note: "그날 누구와 어떻게 보내고 싶은지로 보는 연애 성향" },
+    { slug: "christmas-cookie-personality", emoji: "🍪", note: "연말 취향으로 찾는 나와 닮은 쿠키 캐릭터" },
   ],
 };
 
