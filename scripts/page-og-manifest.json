@@ -220,6 +220,11 @@
   "title": "크리스마스 연애 테스트"
  },
  {
+  "path": "/tests/christmas-gift/",
+  "label": "성향 테스트",
+  "title": "크리스마스 선물 취향 테스트"
+ },
+ {
   "path": "/tests/year-end-party/",
   "label": "성향 테스트",
   "title": "연말 송년회 캐릭터 테스트"
