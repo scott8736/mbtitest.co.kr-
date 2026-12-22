@@ -287,7 +287,7 @@ async def qa_direct(browser, path, expect_prefix):
 async def main():
     from playwright.async_api import async_playwright
     paths = sitemap_paths()
-    generic = sorted({m.group(1) for p in paths if (m := re.match(r"^/tests/([^/]+)/$", p))} - {"mbti", "iq"})
+    generic = sorted({m.group(1) for p in paths if (m := re.match(r"^/tests/([^/]+)/$", p))} - {"mbti", "iq", "child-mbti-guess", "parent-mbti-guess", "spouse-mbti-guess", "lover-mbti-guess"})
     tarot = sorted({m.group(1) for p in paths if (m := re.match(r"^/tarot/([^/]+)/$", p))})
     checks = sorted({m.group(1) for p in paths if (m := re.match(r"^/check/([^/]+)/$", p))})
     print(f"테스트 {len(generic)} · 타로 {len(tarot)} · 자가진단 {len(checks)}", flush=True)

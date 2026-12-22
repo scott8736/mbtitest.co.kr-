@@ -37,6 +37,10 @@ export function siteUrls(now: Date = new Date()): SiteUrl[] {
       "burnout",
       "work-style",
       "iq",
+      "child-mbti-guess",
+      "parent-mbti-guess",
+      "spouse-mbti-guess",
+      "lover-mbti-guess",
       ...newTestSlugs,
     ].map((slug) => ({
       path: `/tests/${slug}/`,

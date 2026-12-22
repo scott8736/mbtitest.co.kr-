@@ -749,5 +749,29 @@
   "path": "/fortune/dream/cow/",
   "label": "꿈 해몽",
   "title": "소 꿈 해몽"
+ },
+ {
+  "path": "/tests/child-mbti-guess/",
+  "label": "성향 테스트",
+  "title": "우리 아이 MBTI 맞히기",
+  "art": true
+ },
+ {
+  "path": "/tests/parent-mbti-guess/",
+  "label": "성향 테스트",
+  "title": "부모님 MBTI 맞히기",
+  "art": true
+ },
+ {
+  "path": "/tests/spouse-mbti-guess/",
+  "label": "성향 테스트",
+  "title": "배우자 MBTI 맞히기",
+  "art": true
+ },
+ {
+  "path": "/tests/lover-mbti-guess/",
+  "label": "성향 테스트",
+  "title": "연인·썸 MBTI 맞히기",
+  "art": true
  }
 ]
