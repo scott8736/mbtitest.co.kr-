@@ -291,6 +291,56 @@
   "title": "연애 습관 테스트"
  },
  {
+  "path": "/tests/young-keukeu/",
+  "label": "성향 테스트",
+  "title": "영크크 늙크크 테스트"
+ },
+ {
+  "path": "/tests/eokten/",
+  "label": "성향 테스트",
+  "title": "억텐 찐텐 테스트"
+ },
+ {
+  "path": "/tests/nallizabeth/",
+  "label": "성향 테스트",
+  "title": "난리자베스 리액션 테스트"
+ },
+ {
+  "path": "/tests/goneung/",
+  "label": "성향 테스트",
+  "title": "고능 테스트"
+ },
+ {
+  "path": "/tests/trend-dessert/",
+  "label": "성향 테스트",
+  "title": "유행 디저트 성격 테스트"
+ },
+ {
+  "path": "/tests/ai-friend/",
+  "label": "성향 테스트",
+  "title": "AI 사용 유형 테스트"
+ },
+ {
+  "path": "/tests/stock-mental/",
+  "label": "성향 테스트",
+  "title": "주식 멘탈 테스트"
+ },
+ {
+  "path": "/tests/insta-account/",
+  "label": "성향 테스트",
+  "title": "인스타 계정 유형 테스트"
+ },
+ {
+  "path": "/tests/sub-account/",
+  "label": "성향 테스트",
+  "title": "부계정 테스트"
+ },
+ {
+  "path": "/tests/my-algorithm/",
+  "label": "성향 테스트",
+  "title": "내 알고리즘 테스트"
+ },
+ {
   "path": "/check/",
   "label": "마음 자가진단",
   "title": "무료 심리 자가진단 모음 — 우울·불안·ADHD·불면"
