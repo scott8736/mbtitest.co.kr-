@@ -341,6 +341,456 @@
   "title": "내 알고리즘 테스트"
  },
  {
+  "path": "/tests/solo-christmas/",
+  "label": "성향 테스트",
+  "title": "나홀로 크리스마스 테스트"
+ },
+ {
+  "path": "/tests/osalhim/",
+  "label": "성향 테스트",
+  "title": "오살힘 테스트"
+ },
+ {
+  "path": "/tests/some-signal/",
+  "label": "성향 테스트",
+  "title": "썸 신호 테스트"
+ },
+ {
+  "path": "/tests/after-holiday/",
+  "label": "성향 테스트",
+  "title": "연휴 후유증 테스트"
+ },
+ {
+  "path": "/tests/lucky-vicky/",
+  "label": "성향 테스트",
+  "title": "럭키비키 테스트"
+ },
+ {
+  "path": "/tests/read-no-reply/",
+  "label": "성향 테스트",
+  "title": "읽씹 반응 테스트"
+ },
+ {
+  "path": "/tests/year-awards/",
+  "label": "성향 테스트",
+  "title": "올해의 나 시상식 테스트"
+ },
+ {
+  "path": "/tests/shortcialing/",
+  "label": "성향 테스트",
+  "title": "숏셜링 테스트"
+ },
+ {
+  "path": "/tests/ex-memory/",
+  "label": "성향 테스트",
+  "title": "이별 극복 유형 테스트"
+ },
+ {
+  "path": "/tests/photo-album/",
+  "label": "성향 테스트",
+  "title": "사진첩 성격 테스트"
+ },
+ {
+  "path": "/tests/brainrot/",
+  "label": "성향 테스트",
+  "title": "브레인롯 테스트"
+ },
+ {
+  "path": "/tests/jealousy/",
+  "label": "성향 테스트",
+  "title": "질투 유형 테스트"
+ },
+ {
+  "path": "/tests/year-regret/",
+  "label": "성향 테스트",
+  "title": "올해 후회 유형 테스트"
+ },
+ {
+  "path": "/tests/maxxing/",
+  "label": "성향 테스트",
+  "title": "맥싱 테스트"
+ },
+ {
+  "path": "/tests/love-confession/",
+  "label": "성향 테스트",
+  "title": "고백 스타일 테스트"
+ },
+ {
+  "path": "/tests/cleaning-style/",
+  "label": "성향 테스트",
+  "title": "정리정돈 유형 테스트"
+ },
+ {
+  "path": "/tests/eoneohwa/",
+  "label": "성향 테스트",
+  "title": "언어화 테스트"
+ },
+ {
+  "path": "/tests/anniversary/",
+  "label": "성향 테스트",
+  "title": "기념일 유형 테스트"
+ },
+ {
+  "path": "/tests/countdown/",
+  "label": "성향 테스트",
+  "title": "새해 카운트다운 테스트"
+ },
+ {
+  "path": "/tests/word-of-2026/",
+  "label": "성향 테스트",
+  "title": "2026년 나의 단어 테스트"
+ },
+ {
+  "path": "/tests/first-text/",
+  "label": "성향 테스트",
+  "title": "새해 첫 연락 테스트"
+ },
+ {
+  "path": "/tests/new-year-morning/",
+  "label": "성향 테스트",
+  "title": "새해 첫날 유형 테스트"
+ },
+ {
+  "path": "/tests/red-sheep/",
+  "label": "성향 테스트",
+  "title": "2027 붉은 양 테스트"
+ },
+ {
+  "path": "/tests/new-year-wish/",
+  "label": "성향 테스트",
+  "title": "새해 소원 테스트"
+ },
+ {
+  "path": "/tests/jaksim/",
+  "label": "성향 테스트",
+  "title": "작심삼일 테스트"
+ },
+ {
+  "path": "/tests/life-roi/",
+  "label": "성향 테스트",
+  "title": "인생 가성비 테스트"
+ },
+ {
+  "path": "/tests/date-plan/",
+  "label": "성향 테스트",
+  "title": "데이트 계획 유형 테스트"
+ },
+ {
+  "path": "/tests/diary-style/",
+  "label": "성향 테스트",
+  "title": "다이어리 유형 테스트"
+ },
+ {
+  "path": "/tests/boredom/",
+  "label": "성향 테스트",
+  "title": "노잼 시기 테스트"
+ },
+ {
+  "path": "/tests/love-distance/",
+  "label": "성향 테스트",
+  "title": "장거리 연애 테스트"
+ },
+ {
+  "path": "/tests/monday-mood/",
+  "label": "성향 테스트",
+  "title": "월요병 유형 테스트"
+ },
+ {
+  "path": "/tests/work-arrived/",
+  "label": "성향 테스트",
+  "title": "회사 와졌어 테스트"
+ },
+ {
+  "path": "/tests/fight-makeup/",
+  "label": "성향 테스트",
+  "title": "화해 방식 테스트"
+ },
+ {
+  "path": "/tests/morning-type/",
+  "label": "성향 테스트",
+  "title": "기상 유형 테스트"
+ },
+ {
+  "path": "/tests/lunch-menu/",
+  "label": "성향 테스트",
+  "title": "점심 메뉴 유형 테스트"
+ },
+ {
+  "path": "/tests/crush-type/",
+  "label": "성향 테스트",
+  "title": "짝사랑 유형 테스트"
+ },
+ {
+  "path": "/tests/kakao-profile/",
+  "label": "성향 테스트",
+  "title": "카톡 프로필 성격 테스트"
+ },
+ {
+  "path": "/tests/quiet-quitting/",
+  "label": "성향 테스트",
+  "title": "조용한 퇴사 테스트"
+ },
+ {
+  "path": "/tests/love-pace/",
+  "label": "성향 테스트",
+  "title": "연애 속도 테스트"
+ },
+ {
+  "path": "/tests/unread-badge/",
+  "label": "성향 테스트",
+  "title": "안 읽은 알림 테스트"
+ },
+ {
+  "path": "/tests/meeting-role/",
+  "label": "성향 테스트",
+  "title": "회의 역할 테스트"
+ },
+ {
+  "path": "/tests/ideal-type/",
+  "label": "성향 테스트",
+  "title": "이상형 테스트"
+ },
+ {
+  "path": "/tests/emoji-style/",
+  "label": "성향 테스트",
+  "title": "이모티콘 성격 테스트"
+ },
+ {
+  "path": "/tests/thank-you/",
+  "label": "성향 테스트",
+  "title": "고맙투우사 테스트"
+ },
+ {
+  "path": "/tests/couple-nickname/",
+  "label": "성향 테스트",
+  "title": "애칭 유형 테스트"
+ },
+ {
+  "path": "/tests/weekend-type/",
+  "label": "성향 테스트",
+  "title": "주말 유형 테스트"
+ },
+ {
+  "path": "/tests/jamyae/",
+  "label": "성향 테스트",
+  "title": "잼얘 테스트"
+ },
+ {
+  "path": "/tests/blind-date/",
+  "label": "성향 테스트",
+  "title": "소개팅 유형 테스트"
+ },
+ {
+  "path": "/tests/home-body/",
+  "label": "성향 테스트",
+  "title": "집순이 집돌이 테스트"
+ },
+ {
+  "path": "/tests/raeulla/",
+  "label": "성향 테스트",
+  "title": "라을라 테스트"
+ },
+ {
+  "path": "/tests/shy-love/",
+  "label": "성향 테스트",
+  "title": "애정 표현 테스트"
+ },
+ {
+  "path": "/tests/commute/",
+  "label": "성향 테스트",
+  "title": "출퇴근길 유형 테스트"
+ },
+ {
+  "path": "/tests/boss-type/",
+  "label": "성향 테스트",
+  "title": "상사 대처 유형 테스트"
+ },
+ {
+  "path": "/tests/love-worry/",
+  "label": "성향 테스트",
+  "title": "연애 걱정 유형 테스트"
+ },
+ {
+  "path": "/tests/stress-food/",
+  "label": "성향 테스트",
+  "title": "스트레스 음식 테스트"
+ },
+ {
+  "path": "/tests/take-the-l/",
+  "label": "성향 테스트",
+  "title": "L을 가져가 테스트"
+ },
+ {
+  "path": "/tests/friend-or-love/",
+  "label": "성향 테스트",
+  "title": "우정과 사랑 사이 테스트"
+ },
+ {
+  "path": "/tests/group-chat/",
+  "label": "성향 테스트",
+  "title": "단톡방 유형 테스트"
+ },
+ {
+  "path": "/tests/coworker-type/",
+  "label": "성향 테스트",
+  "title": "직장 동료 유형 테스트"
+ },
+ {
+  "path": "/tests/marriage-view/",
+  "label": "성향 테스트",
+  "title": "결혼 가치관 테스트"
+ },
+ {
+  "path": "/tests/screenshot/",
+  "label": "성향 테스트",
+  "title": "캡처 습관 테스트"
+ },
+ {
+  "path": "/tests/bonus-month/",
+  "label": "성향 테스트",
+  "title": "13월의 월급 테스트"
+ },
+ {
+  "path": "/tests/call-or-text/",
+  "label": "성향 테스트",
+  "title": "전화 문자 유형 테스트"
+ },
+ {
+  "path": "/tests/shopping-cart/",
+  "label": "성향 테스트",
+  "title": "장바구니 유형 테스트"
+ },
+ {
+  "path": "/tests/taste-eye/",
+  "label": "성향 테스트",
+  "title": "안목 테스트"
+ },
+ {
+  "path": "/tests/love-money/",
+  "label": "성향 테스트",
+  "title": "데이트 비용 테스트"
+ },
+ {
+  "path": "/tests/travel-role/",
+  "label": "성향 테스트",
+  "title": "여행 역할 테스트"
+ },
+ {
+  "path": "/tests/just-try/",
+  "label": "성향 테스트",
+  "title": "일단 해봄 테스트"
+ },
+ {
+  "path": "/tests/love-animal/",
+  "label": "성향 테스트",
+  "title": "연애 동물 테스트"
+ },
+ {
+  "path": "/tests/before-sleep/",
+  "label": "성향 테스트",
+  "title": "잠들기 전 유형 테스트"
+ },
+ {
+  "path": "/tests/echo-chamber/",
+  "label": "성향 테스트",
+  "title": "에코챔버 테스트"
+ },
+ {
+  "path": "/tests/love-sulking/",
+  "label": "성향 테스트",
+  "title": "삐침 유형 테스트"
+ },
+ {
+  "path": "/tests/king-angry/",
+  "label": "성향 테스트",
+  "title": "킹받는 포인트 테스트"
+ },
+ {
+  "path": "/tests/side-job/",
+  "label": "성향 테스트",
+  "title": "부업 유형 테스트"
+ },
+ {
+  "path": "/tests/love-apology/",
+  "label": "성향 테스트",
+  "title": "사과 방식 테스트"
+ },
+ {
+  "path": "/tests/winter-mood/",
+  "label": "성향 테스트",
+  "title": "겨울 감성 테스트"
+ },
+ {
+  "path": "/tests/job-change/",
+  "label": "성향 테스트",
+  "title": "이직 유형 테스트"
+ },
+ {
+  "path": "/tests/first-date/",
+  "label": "성향 테스트",
+  "title": "첫 데이트 테스트"
+ },
+ {
+  "path": "/tests/praise-reaction/",
+  "label": "성향 테스트",
+  "title": "칭찬 반응 테스트"
+ },
+ {
+  "path": "/tests/subscription/",
+  "label": "성향 테스트",
+  "title": "구독 습관 테스트"
+ },
+ {
+  "path": "/tests/secret-keeper/",
+  "label": "성향 테스트",
+  "title": "비밀 유형 테스트"
+ },
+ {
+  "path": "/tests/compare-mind/",
+  "label": "성향 테스트",
+  "title": "비교하는 마음 테스트"
+ },
+ {
+  "path": "/tests/save-only/",
+  "label": "성향 테스트",
+  "title": "저장만 하는 사람 테스트"
+ },
+ {
+  "path": "/tests/couple-fight/",
+  "label": "성향 테스트",
+  "title": "커플 싸움 원인 테스트"
+ },
+ {
+  "path": "/tests/comfort-style/",
+  "label": "성향 테스트",
+  "title": "위로 방식 테스트"
+ },
+ {
+  "path": "/tests/chugumi/",
+  "label": "성향 테스트",
+  "title": "추구미 테스트"
+ },
+ {
+  "path": "/tests/why-single/",
+  "label": "성향 테스트",
+  "title": "솔로 이유 테스트"
+ },
+ {
+  "path": "/tests/tear-button/",
+  "label": "성향 테스트",
+  "title": "눈물 버튼 테스트"
+ },
+ {
+  "path": "/tests/human-edge/",
+  "label": "성향 테스트",
+  "title": "AI가 못 따라 할 나 테스트"
+ },
+ {
+  "path": "/tests/future-couple/",
+  "label": "성향 테스트",
+  "title": "10년 뒤 우리 테스트"
+ },
+ {
   "path": "/check/",
   "label": "마음 자가진단",
   "title": "무료 심리 자가진단 모음 — 우울·불안·ADHD·불면"

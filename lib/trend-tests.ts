@@ -27,7 +27,7 @@ type Row = {
   growth: string[];
 };
 
-type Seed = {
+export type TestSeedCopy = {
   slug: string;
   heading: string;
   introHeading: string;
@@ -40,7 +40,7 @@ type Seed = {
   disclaimer?: string;
 };
 
-const build = (seed: Seed): GenericTest => {
+export const buildSeed = (seed: TestSeedCopy): GenericTest => {
   const meta = testMeta(seed.slug);
   const questions: GenericQuestion[] = seed.scenes.map(([a, b], i) => ({
     a,
@@ -72,7 +72,7 @@ const build = (seed: Seed): GenericTest => {
   };
 };
 
-const seeds: Seed[] = [
+const seeds: TestSeedCopy[] = [
   {
     slug: "young-keukeu",
     heading: "영크크 테스트 — 나는 영크크일까 늙크크일까",
@@ -638,5 +638,5 @@ const seeds: Seed[] = [
 ];
 
 export const trendTests: Record<string, GenericTest> = Object.fromEntries(
-  seeds.map((seed) => [seed.slug, build(seed)]),
+  seeds.map((seed) => [seed.slug, buildSeed(seed)]),
 );

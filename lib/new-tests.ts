@@ -6,7 +6,9 @@ import { enneagramTest } from "./enneagram";
 import { careerTest } from "./career-test";
 import { marriageCharmTest } from "./marriage-charm";
 import { loveHabitsTest } from "./love-habits";
-import { trendTests } from "./trend-tests";
+import { trendTests, buildSeed } from "./trend-tests";
+import { scheduledSeeds } from "./scheduled-tests";
+import { releasedMeta } from "./scheduled-tests/meta";
 import { testMeta } from "./test-meta";
 
 type ResultSeed = {
@@ -454,4 +456,8 @@ export const newGenericTests: Record<string, GenericTest> = {
   [marriageCharmTest.slug]: marriageCharmTest,
   [loveHabitsTest.slug]: loveHabitsTest,
   ...trendTests,
+  // 예약 공개 테스트: 공개 시각이 지난 것만 (lib/scheduled-tests/meta.ts)
+  ...Object.fromEntries(
+    scheduledSeeds.filter((seed) => releasedMeta.some((meta) => meta.slug === seed.slug)).map((seed) => [seed.slug, buildSeed(seed)]),
+  ),
 };

@@ -9,6 +9,9 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${root}"
 
+# 예약 공개 테스트의 기준 시각. 정적 페이지와 워커가 같은 값을 쓴다(워커 전역에서는 Date.now() 가 0 이다).
+export NEXT_PUBLIC_BUILD_NOW="${NEXT_PUBLIC_BUILD_NOW:-$(date +%s)000}"
+
 next build
 
 out="${root}/out"
@@ -23,6 +26,7 @@ out="${root}/out"
   --target=es2022 \
   --platform=browser \
   --conditions=workerd,worker,browser \
+  --define:process.env.NEXT_PUBLIC_BUILD_NOW="\"${NEXT_PUBLIC_BUILD_NOW}\"" \
   --outfile="${out}/_worker.js" \
   --log-level=warning
 

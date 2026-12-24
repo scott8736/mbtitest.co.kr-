@@ -1,4 +1,5 @@
 import type { TestCatalogItem, TestCategory } from "./test-catalog";
+import { releasedMeta } from "./scheduled-tests/meta";
 
 /**
  * 테스트의 이름표.
@@ -329,6 +330,8 @@ export const newTestMeta: TestMeta[] = [
     questionCount: 12, duration: "약 2분",
     description: "추천 화면에서 손이 멈추는 영상으로 요즘 내 마음이 찾는 것을 알아봅니다.",
     keywords: ["알고리즘 테스트", "내 알고리즘 테스트", "유튜브 알고리즘 성격", "SNS 테스트"] },
+  // 예약 공개 테스트: 공개 시각이 지난 것만
+  ...releasedMeta,
 ];
 
 const bySlug = new Map(newTestMeta.map((meta) => [meta.slug, meta]));

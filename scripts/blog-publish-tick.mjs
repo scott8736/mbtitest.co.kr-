@@ -50,6 +50,7 @@ async function loadScheduled() {
   const { outputFiles } = await build({
     stdin: {
       contents: `export { scheduledPosts } from "./lib/blog-scheduled/index";
+                 export { allScheduledMeta } from "./lib/scheduled-tests/meta";
                  export { blogTime } from "./lib/blog-publish";`,
       resolveDir: root,
       loader: "ts",
@@ -63,7 +64,12 @@ async function loadScheduled() {
   return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`);
 }
 
-const { scheduledPosts, blogTime } = await loadScheduled();
+const { scheduledPosts: blogOnly, allScheduledMeta, blogTime } = await loadScheduled();
+// 2026-12-24~ 예약 공개 테스트(/tests/)도 같은 회차에 반영한다.
+const scheduledPosts = [
+  ...blogOnly.map((p) => ({ slug: p.slug, publishedAt: p.publishedAt, path: `/blog/${p.slug}/` })),
+  ...allScheduledMeta.map((t) => ({ slug: t.slug, publishedAt: t.publishAt, path: `/tests/${t.slug}/` })),
+];
 const now = Date.now();
 
 if (args.has("--list")) {
@@ -132,11 +138,12 @@ try {
 
 // 실제로 보이는지 확인(최대 10분, 30초 간격). 글 HTML 만 받는다 — 광고·스크립트는 불러오지 않는다.
 const pending = new Set(slugs);
+const pathOf = new Map(due.map((p) => [p.slug, p.path]));
 for (let i = 0; i < 20 && pending.size; i += 1) {
   await new Promise((r) => setTimeout(r, 30_000));
   for (const slug of [...pending]) {
     try {
-      const res = await fetch(`${SITE}/blog/${slug}/?v=${Date.now()}`, { headers: { "user-agent": UA }, redirect: "manual" });
+      const res = await fetch(`${SITE}${pathOf.get(slug)}?v=${Date.now()}`, { headers: { "user-agent": UA }, redirect: "manual" });
       if (res.status === 200) pending.delete(slug);
     } catch {
       /* 다음 회차 */
