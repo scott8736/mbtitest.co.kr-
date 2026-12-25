@@ -29,12 +29,12 @@ type SeasonItem = {
 
 const SEASON: { eyebrow: string; heading: string; lead: string; items: SeasonItem[] } = {
   eyebrow: "이번 시즌",
-  heading: "크리스마스, 지금 딱 맞는 테스트",
-  lead: "크리스마스를 앞둔 요즘 친구와 같이 해보기 좋은 세 가지를 모았습니다.",
+  heading: "한 해의 끝, 지금 딱 맞는 테스트",
+  lead: "송년회와 새해를 앞둔 요즘 해보기 좋은 세 가지를 모았습니다.",
   items: [
-    { slug: "christmas-santa", emoji: "🎅", note: "크리스마스를 준비하는 방식으로 보는 나의 산타 유형" },
-    { slug: "christmas-love", emoji: "💝", note: "그날 누구와 어떻게 보내고 싶은지로 보는 연애 성향" },
-    { slug: "christmas-gift", emoji: "🎁", note: "받고 싶은 선물로 보는 나의 마음 취향" },
+    { slug: "year-end-party", emoji: "🥂", note: "송년회 자리에서 내가 맡게 되는 역할" },
+    { slug: "new-year-resolution", emoji: "🌅", note: "새해 목표를 세우고 지키는 나의 방식" },
+    { slug: "bungeoppang", emoji: "🐟", note: "어떤 붕어빵에 손이 가는지로 보는 성격" },
   ],
 };
 
