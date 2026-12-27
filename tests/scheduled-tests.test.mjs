@@ -26,13 +26,19 @@ const load = (now) => {
 };
 const before = await load(Date.parse("2026-12-24T00:00:00+09:00"));
 const mid = await load(Date.parse("2026-12-26T12:30:00+09:00"));
-const all = await load(Date.parse("2027-02-01T00:00:00+09:00"));
+const all = await load(Date.parse("2027-04-01T00:00:00+09:00"));
 const metas = all.allScheduledMeta;
 
-test("하루 3개, 30일, 주소가 겹치지 않는다", () => {
+test("앞 10개 뒤로는 하루 1개, 주소가 겹치지 않는다", () => {
   assert.equal(metas.length, 90);
   assert.equal(metas[0].publishAt, "2026-12-25T07:30:00+09:00");
-  assert.equal(metas[89].publishAt, "2027-01-23T18:30:00+09:00");
+  assert.equal(metas[9].publishAt, "2026-12-28T07:30:00+09:00");
+  const daily = metas.slice(10).map((x) => x.publishAt).sort();
+  assert.equal(daily[0], "2026-12-29T12:30:00+09:00");
+  assert.equal(daily[79], "2027-03-18T12:30:00+09:00");
+  assert.equal(new Set(daily.map((x) => x.slice(0, 10))).size, 80);
+  const at = (slug) => metas.find((x) => x.slug === slug).publishAt.slice(0, 10);
+  assert.deepEqual([at("countdown"), at("new-year-morning")], ["2026-12-31", "2027-01-01"]);
   assert.equal(new Set(all.testCatalog.map((t) => t.slug)).size, all.testCatalog.length);
   assert.equal(new Set(all.testCatalog.map((t) => t.title)).size, all.testCatalog.length);
 });
@@ -43,6 +49,17 @@ test("공개 전에는 어디에도 없고, 시각이 되면 그 수만큼 나�
   const paths = before.siteUrls().map((u) => u.path).join("\n");
   assert.deepEqual(metas.filter((x) => before.genericTests[x.slug] || paths.includes(`/tests/${x.slug}/`)).map((x) => x.slug), []);
   assert.deepEqual(metas.filter((x) => !all.genericTests[x.slug]).map((x) => x.slug), []);
+});
+
+test("사이트맵 날짜는 실제 공개일만 쓰고 빌드 시각을 쓰지 않는다", () => {
+  const urls = mid.siteUrls();
+  const find = (path) => urls.find((u) => u.path === path);
+  assert.equal(find("/").lastModified, undefined);
+  assert.equal(find("/tests/osalhim/").lastModified.toISOString(), "2026-12-25T03:30:00.000Z");
+  const build = Date.parse("2026-12-26T12:30:00+09:00");
+  const fresh = urls.filter((u) => u.lastModified && Math.abs(u.lastModified.getTime() - Date.now()) < 60_000);
+  assert.deepEqual(fresh.map((u) => u.path), []);
+  assert.ok(urls.filter((u) => u.path.startsWith("/tests/") && u.lastModified?.getTime() === build).length <= 6);
 });
 
 test("이름표와 문항의 순서가 같고, 문항·결과가 빠짐없다", () => {

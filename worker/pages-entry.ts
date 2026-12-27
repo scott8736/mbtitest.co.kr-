@@ -42,6 +42,12 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    // www 로도 같은 사이트가 200 으로 열려 중복 문서가 됐습니다(2026-12-28). 대표 주소로 넘깁니다.
+    // 결제 통보 같은 POST 는 301 에서 본문이 사라지므로 읽기 요청만 넘깁니다.
+    if (url.hostname === "www.mbtitest.co.kr" && (request.method === "GET" || request.method === "HEAD")) {
+      return Response.redirect(`https://mbtitest.co.kr${url.pathname}${url.search}`, 301);
+    }
+
     // 피드는 /rss.xml 한 곳에만 둡니다. 예전 주소로 들어온 구독자를 넘겨보냅니다.
     // 라이브에 도는 워커는 이 파일이라, worker/index.ts 의 같은 처리만으로는
     // 실제 요청에 아무 일도 일어나지 않습니다.

@@ -2,9 +2,11 @@ import type { TestMeta } from "../test-meta";
 import type { TestCategory } from "../test-catalog";
 
 /**
- * 예약 공개 테스트 90종의 이름표 (2026-12-25 ~ 2027-01-23, 하루 3개 07:30·12:30·18:30 KST).
+ * 예약 공개 테스트 90종의 이름표.
+ * 처음 10개는 하루 3개(2026-12-25 ~ 12-28 07:30), 나머지 80개는 하루 1개 12:30 KST(2026-12-29 ~ 2027-03-18).
+ * 2026-12-28 사용자 결정으로 하루 3개 → 1개. 네이버 노출이 빠진 상태에서 페이지를 빨리 늘리지 않으려는 것.
  *
- * 줄 순서가 곧 공개 순서다. 한 줄 = slug | 제목 | 짧은 이름 | 영문 라벨 | 분류 | 설명 | 검색어(쉼표).
+ * 공개 순서는 줄 순서이되, 철이 있는 것은 아래 SEASONAL 이 먼저 나간다. 한 줄 = slug | 제목 | 짧은 이름 | 영문 라벨 | 분류 | 설명 | 검색어(쉼표).
  * 공개 시각이 빌드 시각보다 미래면 목록·상세·결과·사이트맵 어디에도 나가지 않는다(블로그 예약과 같은 방식).
  * 시각이 지나면 윈도우 예약 작업 「MBTI · 블로그 예약 발행 반영」(scripts/blog-publish-tick.mjs)이 다시 빌드시킨다.
  * 문항·결과는 c1.ts ~ c9.ts 에 있다(10개씩, 이 표의 순서 그대로).
@@ -102,9 +104,20 @@ human-edge|AI가 못 따라 할 나 테스트|AI가 못 하는 나|HUMAN EDGE|�
 future-couple|10년 뒤 우리 테스트|10년 뒤 우리|FUTURE US|연애|오래 만난 우리를 상상하며 내가 꿈꾸는 사이를 알아봅니다.|10년 뒤 우리,커플 테스트,커플 심리테스트
 `;
 
-const SLOTS = ["07:30", "12:30", "18:30"];
-const START = Date.parse("2026-12-25T00:00:00+09:00");
 const DAY = 86_400_000;
+/** 하루 3개로 이미 공개된 앞 10줄 */
+const FIRST_COUNT = 10;
+const FIRST_SLOTS = ["07:30", "12:30", "18:30"];
+const FIRST_START = Date.parse("2026-12-25T00:00:00+09:00");
+/** 그다음부터 하루 1개 */
+const DAILY_START = Date.parse("2026-12-29T00:00:00+09:00");
+/** 때를 놓치면 어색한 연말·새해·겨울 주제. 이 순서로 12-29 부터 하루 하나씩 먼저 나간다 */
+const SEASONAL = [
+  "year-regret", "word-of-2026", "countdown",
+  "new-year-morning", "first-text", "new-year-wish", "jaksim", "red-sheep", "diary-style",
+  "winter-mood", "bonus-month",
+];
+const seoulDate = (ms: number) => new Date(ms + 9 * 3_600_000).toISOString().slice(0, 10);
 const LOOK: Record<string, { icons: string[]; colors: string[] }> = {
   성격: { icons: ["✦", "◈", "●", "◐", "✎", "▣"], colors: ["#5b7fb5", "#c98743", "#7a6ab8", "#4f8a78", "#c4617d", "#8a6f56"] },
   연애: { icons: ["♡", "♥", "∞", "❀"], colors: ["#d1708c", "#b8658f", "#d97a62", "#8d6fc0"] },
@@ -115,10 +128,17 @@ const LOOK: Record<string, { icons: string[]; colors: string[] }> = {
 export type ScheduledMeta = TestMeta & { publishAt: string };
 
 /** 예약 전체(미공개 포함). 화면에서는 쓰지 않고 lib/test-meta.ts 가 공개된 것만 가져간다 */
-export const allScheduledMeta: ScheduledMeta[] = TABLE.trim().split("\n").map((line, i) => {
+const ROWS = TABLE.trim().split("\n");
+const laterSlugs = ROWS.slice(FIRST_COUNT).map((line) => line.split("|")[0]);
+const DAILY_ORDER = [...SEASONAL, ...laterSlugs.filter((slug) => !SEASONAL.includes(slug))];
+const publishTime = (slug: string, i: number) =>
+  i < FIRST_COUNT
+    ? `${seoulDate(FIRST_START + Math.floor(i / 3) * DAY)}T${FIRST_SLOTS[i % 3]}:00+09:00`
+    : `${seoulDate(DAILY_START + DAILY_ORDER.indexOf(slug) * DAY)}T12:30:00+09:00`;
+
+export const allScheduledMeta: ScheduledMeta[] = ROWS.map((line, i) => {
   const [slug, title, shortTitle, eyebrow, category, description, keywords] = line.split("|");
   const look = LOOK[category];
-  const day = new Date(START + Math.floor(i / 3) * DAY + 9 * 3_600_000).toISOString().slice(0, 10);
   return {
     slug, title, shortTitle, eyebrow, description,
     category: category as TestCategory,
@@ -127,7 +147,7 @@ export const allScheduledMeta: ScheduledMeta[] = TABLE.trim().split("\n").map((l
     keywords: keywords.split(","),
     questionCount: 12,
     duration: "약 2분",
-    publishAt: `${day}T${SLOTS[i % 3]}:00+09:00`,
+    publishAt: publishTime(slug, i),
   };
 });
 

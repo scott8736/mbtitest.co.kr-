@@ -1,6 +1,7 @@
 import { blogPosts } from "./blog-posts";
 import { mbtiCodes } from "./mbti-content";
 import { newTestSlugs } from "./test-meta";
+import { releasedMeta } from "./scheduled-tests/meta";
 import { genericTests } from "./generic-tests";
 import { zodiacSlugs, starSignSlugs } from "./fortune-engine";
 import { dreamSlugs } from "./fortune-dreams";
@@ -13,7 +14,8 @@ export { SITE_ORIGIN };
 
 export type SiteUrl = {
   path: string;
-  lastModified: Date;
+  /** 실제로 고친 날을 아는 페이지만. 모르면 비워 두고 사이트맵에 lastmod 를 적지 않는다 */
+  lastModified?: Date;
   changeFrequency: "weekly" | "monthly" | "yearly";
   priority: number;
 };
@@ -23,11 +25,18 @@ export type SiteUrl = {
  *
  * next.config.ts 의 trailingSlash: true 에 맞춰 모두 슬래시로 끝냅니다.
  * 검사를 진행하는 화면과 결과 화면은 noindex 이므로 여기에 넣지 않습니다.
+ *
+ * lastmod 에 빌드 시각을 쓰지 않습니다(2026-12-28). 하루 서너 번 배포할 때마다
+ * 500쪽 가까이가 「방금 수정됨」으로 나가 네이버에 거짓 신호를 주고 있었습니다.
  */
-export function siteUrls(now: Date = new Date()): SiteUrl[] {
+const testPublished = new Map(releasedMeta.map((meta) => [meta.slug, new Date(meta.publishAt)]));
+const latest = (dates: Date[]) =>
+  dates.length ? new Date(Math.max(...dates.map((date) => date.getTime()))) : undefined;
+
+export function siteUrls(): SiteUrl[] {
   return [
-    { path: "/", lastModified: now, changeFrequency: "monthly", priority: 1 },
-    { path: "/tests/", lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { path: "/", changeFrequency: "monthly", priority: 1 },
+    { path: "/tests/", lastModified: latest([...testPublished.values()]), changeFrequency: "weekly", priority: 0.8 },
     ...[
       "egen-teto",
       "adult-attachment",
@@ -44,7 +53,7 @@ export function siteUrls(now: Date = new Date()): SiteUrl[] {
       ...newTestSlugs,
     ].map((slug) => ({
       path: `/tests/${slug}/`,
-      lastModified: now,
+      lastModified: testPublished.get(slug),
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
@@ -54,84 +63,75 @@ export function siteUrls(now: Date = new Date()): SiteUrl[] {
     ...Object.entries(genericTests).flatMap(([slug, test]) =>
       Object.keys(test.results).map((key) => ({
         path: `/tests/${slug}/r/${key}/`,
-        lastModified: now,
+        lastModified: testPublished.get(slug),
         changeFrequency: "monthly" as const,
         priority: 0.6,
       })),
     ),
     // 자가진단. 검사와 결과가 한 화면이라 주소가 하나뿐이고, 검색으로 들어오는
     // 유입이 가장 큰 영역이라 우선순위를 성향 테스트와 같게 둡니다.
-    { path: "/check/", lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
+    { path: "/check/", changeFrequency: "weekly" as const, priority: 0.9 },
     ...screenerSlugs.map((slug) => ({
       path: `/check/${slug}/`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
     // 오늘의 타로. 매일 카드가 바뀌므로 changeFrequency 는 daily 에 가장 가까운
     // weekly 로 두고, 재방문을 만드는 영역이라 우선순위를 높게 잡습니다.
-    { path: "/tarot/", lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
+    { path: "/tarot/", changeFrequency: "weekly" as const, priority: 0.9 },
     ...tarotSlugs.map((slug) => ({
       path: `/tarot/${slug}/`,
-      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.88,
     })),
     // 모리 세계관 한 장 (2026-10-04)
-    { path: "/mori/", lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/mori/", changeFrequency: "monthly" as const, priority: 0.8 },
     // 모리 게임은 소개를 겸한 한 장만 색인합니다(기획안 8절). 숲·초대 페이지는 3단계에서 noindex 로 붙습니다.
-    { path: "/mori/forest/", lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 },
+    { path: "/mori/forest/", changeFrequency: "monthly" as const, priority: 0.6 },
     // 유료 리포트 판매 안내 (2026-10-04)
-    { path: "/report/", lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
+    { path: "/report/", changeFrequency: "monthly" as const, priority: 0.7 },
     ...["result", "types", "compatibility", "blog"].map((page) => ({
       path: `/${page}/`,
-      lastModified: now,
+      lastModified: page === "blog" ? latest(blogPosts.map((post) => new Date(post.updatedAt))) : undefined,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
     ...mbtiCodes.flatMap((code) => [
       {
         path: `/types/${code}/`,
-        lastModified: new Date("2026-07-25"),
         changeFrequency: "monthly" as const,
         priority: 0.85,
       },
       {
         path: `/compatibility/${code}/`,
-        lastModified: new Date("2026-07-25"),
         changeFrequency: "monthly" as const,
         priority: 0.82,
       },
     ]),
     // 운세 영역. 도구 화면도 읽을 콘텐츠가 함께 있으므로 사이트맵에 넣습니다.
-    { path: "/fortune/", lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
+    { path: "/fortune/", changeFrequency: "weekly" as const, priority: 0.9 },
     ...["today", "saju", "saju-mbti", "gunghap", "tojeong", "2027"].map((page) => ({
       path: `/fortune/${page}/`,
-      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.88,
     })),
     ...["zodiac", "star-sign", "dream"].map((page) => ({
       path: `/fortune/${page}/`,
-      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.85,
     })),
     ...zodiacSlugs.map((slug) => ({
       path: `/fortune/zodiac/${slug}/`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.82,
     })),
     ...starSignSlugs.map((slug) => ({
       path: `/fortune/star-sign/${slug}/`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     ...dreamSlugs.map((slug) => ({
       path: `/fortune/dream/${slug}/`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.78,
     })),
@@ -143,19 +143,17 @@ export function siteUrls(now: Date = new Date()): SiteUrl[] {
     })),
     ...["about", "contact", "partners", "privacy", "refund"].map((page) => ({
       path: `/${page}/`,
-      lastModified: now,
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),
   ];
 }
 
-export function sitemapXml(now?: Date): string {
-  const entries = siteUrls(now)
+export function sitemapXml(): string {
+  const entries = siteUrls()
     .map(
       ({ path, lastModified, changeFrequency, priority }) => `  <url>
-    <loc>${SITE_ORIGIN}${path}</loc>
-    <lastmod>${lastModified.toISOString()}</lastmod>
+    <loc>${SITE_ORIGIN}${path}</loc>${lastModified ? `\n    <lastmod>${lastModified.toISOString()}</lastmod>` : ""}
     <changefreq>${changeFrequency}</changefreq>
     <priority>${priority}</priority>
   </url>`,
