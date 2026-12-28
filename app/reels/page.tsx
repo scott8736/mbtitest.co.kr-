@@ -29,7 +29,7 @@ const FEATURED = "group-chat";
 const videoData = (reel: Reel) => ({
   "@type": "VideoObject",
   name: reel.title,
-  description: reel.lines.map((line, i) => `${i + 1}번 ${line}`).join(", "),
+  description: reel.story ? reel.lines.join(" ") : reel.lines.map((line, i) => `${i + 1}번 ${line}`).join(", "),
   thumbnailUrl: `${SITE_ORIGIN}${reelPoster(reel.slug)}`,
   contentUrl: `${SITE_ORIGIN}${reelVideo(reel.slug)}`,
   uploadDate: reel.publishAt,

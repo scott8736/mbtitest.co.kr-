@@ -1,5 +1,6 @@
 import { isReleased } from "./scheduled-tests/meta";
 import { testCatalog } from "./test-catalog";
+import autoReels from "./reels-auto.json";
 
 /**
  * 인스타 @aseyo8282 의 3D 상황극 릴스를 사이트에서 바로 봅니다 (2026-12-28).
@@ -23,9 +24,12 @@ export type Reel = {
   cta: string;
   /** 1번부터 차례대로 */
   lines: string[];
+  /** 번호 없는 이야기 릴스. lines 는 줄거리 문단 */
+  story?: boolean;
 };
 
-export const allReels: Reel[] = [
+/** 손으로 넣은 편(~2027-01-07) */
+const handReels: Reel[] = [
   { slug: "group-chat", title: "단톡방에 꼭 있는 사람 5명, 나는 몇 번?", short: "단톡방에 꼭 있는 5명", publishAt: "2026-12-24T21:00:00+09:00", seconds: 23,
     test: "group-chat-number", cta: "나는 몇 번인지 테스트하기",
     lines: ["읽고 답 안 하는 사람", "한 문장을 나눠서 보내는 사람", "보자고 하고 먼저 사라지는 사람", "새벽 3시에 답하는 사람", "이모티콘으로만 답하는 사람"] },
@@ -63,6 +67,13 @@ export const allReels: Reel[] = [
     test: "mbti", cta: "내 MBTI 확인하기",
     lines: ["T “어제 왜 싸웠는지 차근차근 따져 보자”", "F “어제 내 말에 속상했지? 미안해”", "E “답답해서 못 참겠어. 지금 얘기하자!”", "I “말로는 못 하겠어. 편지 읽어 봐”", "J “또 안 싸우게 우리 규칙을 정하자”", "P “일단 떡볶이부터 먹고 화해하자”"] },
 ];
+
+/**
+ * 2027-01-08 편부터는 매일 저녁 mbtitest.co.kr/reels_site_sync.py 가 인스타에 올라간 것을 확인하고
+ * lib/reels-auto.json 에 더합니다. 그 파일은 손으로 고치지 않습니다.
+ */
+export const allReels: Reel[] = [...handReels, ...(autoReels as Reel[])]
+  .sort((a, b) => Date.parse(a.publishAt) - Date.parse(b.publishAt));
 
 export const reelVideo = (slug: string) => `/videos/reels/${slug}.mp4`;
 export const reelPoster = (slug: string) => `/images/reels/${slug}.jpg`;

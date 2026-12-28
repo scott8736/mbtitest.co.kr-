@@ -2132,3 +2132,5 @@ main.tarot .generic-intro { min-height:auto; padding-bottom:64px; }
 .home-end .is-light { background:#fff; color:#573ab0; }
 .home-end .is-light:hover { background:#f3eeff; }
 @media (max-width:700px) { .home-end { margin:40px 16px 48px; } .home-end div { flex-direction:column; } .home-end .reel-cta { flex:none; } .home-quick { max-width:none; } }
+.reel-story p { margin:0 0 10px; color:#3d4a5f; font-size:15.5px; line-height:1.7; word-break:keep-all; }
+.reel-story { margin-bottom:12px; }
