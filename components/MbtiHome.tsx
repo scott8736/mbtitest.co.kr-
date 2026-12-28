@@ -1,6 +1,7 @@
 import TestDirectory from "./TestDirectory";
 import SeasonStrip from "./SeasonStrip";
 import ReelStrip from "./ReelStrip";
+import { HomeEndCta, HomeQuickCta, HomeStartCta } from "./HomeCta";
 import ReportCrossSell from "./ReportCrossSell";
 import TrendingTests from "./TrendingTests";
 import AdUnit from "./AdUnit";
@@ -24,6 +25,7 @@ export default function MbtiHome() {
               <p>40개의 일상적인 질문으로 알아보는 무료 MBTI 검사. <br />지금의 나와 더 가까운 문장을 골라보세요.</p>
               <a className="primary-button" href="/tests/mbti/">무료 MBTI 검사 시작 <span>→</span></a>
               <div className="trust-chips"><span>✓ 가입 없음</span><span>⏱ 약 4분</span><span>⚡ 결과 즉시 확인</span></div>
+              <HomeQuickCta />
             </div>
             <div className="mori-hero-grid" aria-hidden="true">
               {MORI_ORDER.map((code, i) => (
@@ -53,6 +55,7 @@ export default function MbtiHome() {
             <p>성격은 네 글자로 끝나지 않습니다.</p>
             <h2>결과보다 중요한 건<br />나를 이해하는 과정이에요.</h2>
             <div className="note-grid"><span>솔직하게 답하기</span><span>너무 오래 고민하지 않기</span><span>편안한 마음으로 즐기기</span></div>
+            <HomeStartCta />
           </section>
           <section className="more-tests" aria-labelledby="more-tests-title">
             <div className="section-heading">
@@ -150,6 +153,7 @@ export default function MbtiHome() {
               <details><summary>전문 심리검사를 대신할 수 있나요?</summary><p>아닙니다. 이 검사는 자기이해를 위한 간이 성격테스트이며 전문적인 심리 평가나 진단을 대신하지 않습니다.</p></details>
             </div>
           </section>
+          <HomeEndCta />
     </>
   );
 }

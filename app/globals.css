@@ -2115,3 +2115,20 @@ main.tarot .generic-intro { min-height:auto; padding-bottom:64px; }
   .reel-section .reel-player { width:100%; max-width:240px; margin:0 auto; }
 }
 @media (prefers-reduced-motion:reduce) { .reel-player button svg,.reel-cta { transition:none; } }
+
+/* 홈 행동 버튼 (2026-12-28, components/HomeCta.tsx) */
+.home-quick { display:flex; align-items:center; gap:14px; box-sizing:border-box; width:100%; max-width:380px; min-height:70px; margin-top:18px; padding:8px 16px 8px 8px; border:1px solid #d9cff6; border-radius:18px; background:#fff; color:var(--ink); text-decoration:none; }
+.home-quick:hover { border-color:#6a48c9; }
+.home-quick img { width:54px; height:54px; border-radius:12px; object-fit:cover; }
+.home-quick span { flex:1; color:#56607a; font-size:14px; line-height:1.5; word-break:keep-all; }
+.home-quick strong { display:block; color:var(--ink); font-size:16px; }
+.home-quick b { color:#573ab0; font-size:20px; }
+.home-start { width:100%; max-width:340px; margin:28px auto 0; box-sizing:border-box; }
+.home-end { max-width:760px; margin:56px auto 64px; padding:44px 24px; border-radius:28px; background:linear-gradient(135deg,#dff1e8,#fdeaf3); text-align:center; }
+.home-end h2 { margin:0 0 10px; color:var(--ink); font-size:30px; letter-spacing:-.04em; }
+.home-end p { margin:0 0 24px; color:#4c5870; font-size:16px; line-height:1.7; word-break:keep-all; }
+.home-end div { display:flex; justify-content:center; gap:12px; }
+.home-end .reel-cta { flex:0 1 260px; }
+.home-end .is-light { background:#fff; color:#573ab0; }
+.home-end .is-light:hover { background:#f3eeff; }
+@media (max-width:700px) { .home-end { margin:40px 16px 48px; } .home-end div { flex-direction:column; } .home-end .reel-cta { flex:none; } .home-quick { max-width:none; } }
