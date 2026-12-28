@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 const links = [
   ["/tests/mbti/", "MBTI 검사"],
   ["/tests/", "심리테스트"],
+  // 인스타 3D 상황극 (2026-12-28 사용자 요청: 사이트 안에서 릴스 보기)
+  ["/reels/", "3D 릴스"],
   ["/check/", "자가진단"],
   ["/tarot/", "오늘의 타로"],
   ["/types/", "16가지 유형"],

@@ -39,6 +39,7 @@ cat > "${out}/_routes.json" <<'JSON'
   "exclude": [
     "/_next/*",
     "/images/*",
+    "/videos/*",
     "/report-app/*",
     "/news-app/*",
     "/favicon.svg",

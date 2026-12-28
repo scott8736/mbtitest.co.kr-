@@ -1,5 +1,6 @@
 import TestDirectory from "./TestDirectory";
 import SeasonStrip from "./SeasonStrip";
+import ReelStrip from "./ReelStrip";
 import ReportCrossSell from "./ReportCrossSell";
 import TrendingTests from "./TrendingTests";
 import AdUnit from "./AdUnit";
@@ -36,6 +37,7 @@ export default function MbtiHome() {
           <MoriLoopVideo variant="home" />
           <ForestEntry placement="home-mori-forest" title="모리랑 마음숲 산책하기" />
           <ReportCrossSell from="home" />
+          <ReelStrip />
           <SeasonStrip />
           <TrendingTests />
           <AdUnit key="home-start-ad" position="testIntro" label="검사 시작 전 광고" />

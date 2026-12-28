@@ -16,6 +16,8 @@ import ReportCrossSell from "./ReportCrossSell";
 import TestShareCard from "./TestShareCard";
 import Mascot, { moodForQuestion } from "./Mascot";
 import ForestReturn from "./ForestReturn";
+import ReelSection from "./ReelSection";
+import { RESULT_CHARACTERS, reelForTest } from "../lib/reels";
 
 const PROGRESS_KEY = (slug: string) => `test-progress:${slug}`;
 
@@ -38,6 +40,8 @@ export default function GenericTestRunner({ test, resultOnly = false }: { test: 
   const [resultKey, setResultKey] = useState(Object.keys(test.results)[0]);
   const [gender, setGender] = useState<"" | "여성" | "남성">("");
   const result = test.results[resultKey];
+  const reel = reelForTest(test.slug);
+  const character = RESULT_CHARACTERS[test.slug]?.[resultKey];
   const displayName = test.slug === "egen-teto" && gender
     ? resultKey === "egen" ? (gender === "여성" ? "에겐녀" : "에겐남")
       : resultKey === "teto" ? (gender === "여성" ? "테토녀" : "테토남")
@@ -149,6 +153,7 @@ export default function GenericTestRunner({ test, resultOnly = false }: { test: 
               이유는 검사 화면과 같습니다 — 첫 화면이 광고로 덮이면 시작을 안 누릅니다.
               시작을 누르면 이 자리는 사라지고 검사 화면의 testTop 으로 바뀝니다. */}
           <AdUnit key={`intro-${test.slug}`} position="testIntro" label={`${test.title} 시작 전 광고`} />
+          {reel && <ReelSection reel={reel} heading="이 테스트가 나온 3D 릴스" />}
           {!test.whatYouLearn?.length && (
           <section className="generic-explain">
             <h2>이 테스트에서 확인할 수 있어요</h2>
@@ -218,7 +223,10 @@ export default function GenericTestRunner({ test, resultOnly = false }: { test: 
           <ForestReturn slug={test.slug} resultKey={resultKey} />
           <AdUnit key={`result-top-${resultKey}`} position="resultTop" label={`${test.title} 결과 최상단 광고`} />
           <span className="result-kicker">테스트가 완료되었습니다</span>
-          <Mascot className="result-mascot" mood="celebrate" size={96} accent={result.color} />
+          {/* 릴스에서 온 테스트는 영상 속 캐릭터로 결과를 보여 줍니다 */}
+          {character
+            ? <img className="result-character" src={character} width={700} height={500} alt={`릴스 속 ${displayName}`} />
+            : <Mascot className="result-mascot" mood="celebrate" size={96} accent={result.color} />}
           {/* 결과마다 구워 둔 카드입니다. 그동안 카카오톡 미리보기로만 쓰고
               정작 검사를 끝낸 사람에게는 보여주지 않았습니다. 사람들이
               캡처해서 올리는 그림이 이것이라 결과의 첫 화면으로 둡니다.
@@ -229,6 +237,7 @@ export default function GenericTestRunner({ test, resultOnly = false }: { test: 
           <p className="rich-summary">{result.summary}</p>
           <div className="trait-pills">{result.traits.map((trait) => <span key={trait}>{trait}</span>)}</div>
           <TestShareCard slug={test.slug} resultKey={resultKey} testTitle={test.title} displayName={displayName} tagline={result.tagline} traits={result.traits} color={result.color} shareText={result.shareText} />
+          {reel && <ReelSection reel={reel} heading="릴스에서 내 번호 다시 보기" />}
           <div className="rich-result-grid">
             <article><span>01</span><h2>빛나는 강점</h2>{result.strengths.map((x) => <p key={x}>✦ {x}</p>)}</article>
             <article><span>02</span><h2>주의할 패턴</h2>{result.cautions.map((x) => <p key={x}>○ {x}</p>)}</article>

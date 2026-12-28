@@ -341,6 +341,12 @@
   "title": "내 알고리즘 테스트"
  },
  {
+  "path": "/tests/group-chat-number/",
+  "label": "성향 테스트",
+  "title": "단톡방 나는 몇 번 테스트",
+  "art": true
+ },
+ {
   "path": "/tests/solo-christmas/",
   "label": "성향 테스트",
   "title": "나홀로 크리스마스 테스트"
@@ -1272,6 +1278,12 @@
   "path": "/tests/lover-mbti-guess/",
   "label": "성향 테스트",
   "title": "연인·썸 MBTI 맞히기",
+  "art": true
+ },
+ {
+  "path": "/reels/",
+  "label": "3D 릴스",
+  "title": "3D 상황극 릴스 모음",
   "art": true
  }
 ]

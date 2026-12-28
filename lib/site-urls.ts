@@ -7,6 +7,7 @@ import { zodiacSlugs, starSignSlugs } from "./fortune-engine";
 import { dreamSlugs } from "./fortune-dreams";
 import { screenerSlugs } from "./screeners";
 import { tarotSlugs } from "./tarot";
+import { releasedReels } from "./reels";
 
 import { SITE_ORIGIN } from "./site-config";
 
@@ -37,6 +38,8 @@ export function siteUrls(): SiteUrl[] {
   return [
     { path: "/", changeFrequency: "monthly", priority: 1 },
     { path: "/tests/", lastModified: latest([...testPublished.values()]), changeFrequency: "weekly", priority: 0.8 },
+    // 인스타 3D 릴스 모음. 가장 최근 릴스가 올라간 날이 고친 날입니다.
+    { path: "/reels/", lastModified: latest(releasedReels.map((reel) => new Date(reel.publishAt))), changeFrequency: "weekly", priority: 0.7 },
     ...[
       "egen-teto",
       "adult-attachment",

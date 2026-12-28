@@ -330,6 +330,11 @@ export const newTestMeta: TestMeta[] = [
     questionCount: 12, duration: "약 2분",
     description: "추천 화면에서 손이 멈추는 영상으로 요즘 내 마음이 찾는 것을 알아봅니다.",
     keywords: ["알고리즘 테스트", "내 알고리즘 테스트", "유튜브 알고리즘 성격", "SNS 테스트"] },
+  { slug: "group-chat-number", title: "단톡방 나는 몇 번 테스트", shortTitle: "단톡방 몇 번",
+    eyebrow: "WHICH NUMBER", category: "성격", icon: "✉", color: "#4f9a63",
+    questionCount: 10, duration: "약 1분",
+    description: "단톡방에 꼭 있는 다섯 명 가운데 나는 몇 번인지 알아봅니다.",
+    keywords: ["단톡방에 꼭 있는 사람", "단톡방 나는 몇 번", "단톡방 테스트", "카톡 말투 테스트"] },
   // 예약 공개 테스트: 공개 시각이 지난 것만
   ...releasedMeta,
 ];
