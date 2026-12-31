@@ -29,12 +29,12 @@ type SeasonItem = {
 
 const SEASON: { eyebrow: string; heading: string; lead: string; items: SeasonItem[] } = {
   eyebrow: "이번 시즌",
-  heading: "한 해의 끝, 지금 딱 맞는 테스트",
-  lead: "송년회와 새해를 앞둔 요즘 해보기 좋은 세 가지를 모았습니다.",
+  heading: "새해, 지금 딱 맞는 테스트",
+  lead: "2027년을 시작하며 해보기 좋은 세 가지를 모았습니다.",
   items: [
-    { slug: "year-end-party", emoji: "🥂", note: "송년회 자리에서 내가 맡게 되는 역할" },
+    { slug: "fortune-2027", emoji: "🐑", note: "정미년 띠별 운세와 삼재 정리", href: "/fortune/2027/", title: "2027 신년운세", color: "#c4544f" },
     { slug: "new-year-resolution", emoji: "🌅", note: "새해 목표를 세우고 지키는 나의 방식" },
-    { slug: "bungeoppang", emoji: "🐟", note: "어떤 붕어빵에 손이 가는지로 보는 성격" },
+    { slug: "godsaeng", emoji: "💪", note: "한 해를 굴려 가는 나의 갓생 방식" },
   ],
 };
 
