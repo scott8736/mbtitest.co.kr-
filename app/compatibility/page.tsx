@@ -13,10 +13,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/compatibility/" },
   // 없으면 홈 og(「무료 MBTI 검사」 카드·og:url 홈)를 물려받는다 — 스레드 연애 글 CTA 가 여기로 온다(11-01)
   openGraph: {
-    title: "MBTI 궁합 - 우리 둘은 어떻게 맞을까?",
+    title: "내 MBTI랑 잘 맞는 유형은 누구?",
     description: "16유형 연애·친구 궁합. 내 유형을 고르면 나머지 15개 유형과 맞는 점, 부딪힐 때 푸는 법이 나와요.",
     url: "/compatibility/",
-    images: [{ url: "/images/og/mbti-compat-og.jpg", width: 1200, height: 630, alt: "MBTI 궁합 — 두 캐릭터와 하트" }],
+    // 01-01 스레드 연애 글에서 오는 사람에게 맞춘 웹툰 커플 카드(젤리 캐릭터 카드는 글과 안 이어져 안 눌림)
+    images: [{ url: "/images/og/mbti-compat-couple-og.jpg", width: 1200, height: 630, alt: "내 MBTI랑 잘 맞는 유형은 누구? — 눈 오는 밤의 커플" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "내 MBTI랑 잘 맞는 유형은 누구?",
+    description: "내 유형을 고르면 잘 맞는 유형과 나머지 15개 유형과의 궁합이 나와요.",
+    images: ["/images/og/mbti-compat-couple-og.jpg"],
   },
 };
 
